@@ -11,7 +11,7 @@ const { memeAccounts } = require('./src/accountList.js');
   try {
 
     //----initialize
-    const browser = await puppeteer.launch({ headless: false, args: ['--window-size=1920,1047', '--window-position=0,0', '--start-in-incognito'] });
+    const browser = await puppeteer.launch({ headless: true, args: ['--no-sandbox', '--window-size=1920,1047', '--window-position=0,0', '--start-in-incognito'] });
     const page = await browser.newPage();
     await page.emulate(device);
 
