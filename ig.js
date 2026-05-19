@@ -14,10 +14,13 @@ const { memeAccounts } = require('./src/accountList.js');
     const browser = await puppeteer.launch({ headless: true, args: ['--no-sandbox', '--window-size=1920,1047', '--window-position=0,0', '--start-in-incognito'] });
     const page = await browser.newPage();
     await page.emulate(device);
+    await page.setViewport({ width: 1920, height: 1047 });
 
     //----login
-    await page.goto('https://www.instagram.com/accounts/login/?source=auth_switcher', { waitUntil: 'networkidle2' });
-    await page.waitForSelector("input[name='username']");
+    log('Navigating to Instagram login page...');
+    await page.goto('https://www.instagram.com/accounts/login/?source=auth_switcher', { waitUntil: 'networkidle2', timeout: 60000 });
+    await page.waitForSelector("input[name='username']", { timeout: 60000 });
+    log('Found username input field, proceeding with login...');
     await page.tap("input[name='username']");
     await page.type("input[name='username']", process.env.DKS, { delay: r(50, 100) });
     await page.type("input[name='password']", process.env.PW, { delay: r(50, 100) });
